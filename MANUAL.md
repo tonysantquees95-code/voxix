@@ -26,5 +26,6 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-11-28 | Tour, termos (versão 4) e criação de perfil: o apelido pode ser trocado 1 vez a cada 30 dias | `app/src/apresentacao.ts` |
 | 2026-11-28 | Emojis usados como ícone de tela viraram desenhos no padrão de ícones do app (apresentação, permissões e botões). Regra: ícone novo nunca é emoji; o teclado de emojis do chat continua. | `app/src/icones.tsx` e telas |
 | 2026-11-27 | Manual criado | `MANUAL.md` |

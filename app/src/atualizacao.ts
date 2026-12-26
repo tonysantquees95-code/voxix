@@ -8,7 +8,7 @@ export const BUILD: number = (() => {
 })();
 
 export interface InfoVersao { numero: number; notas: string }
-export const haNovaVersao = (instalada: number, nova: number | undefined | null): boolean => instalada > 0 && !!nova && nova > instalada;
+export { haNovaVersao } from "./vetorial-kit/versao.ts";
 
 const appDoServidor = (): string | null => (plataforma() === "android" ? "voxix-android" : plataforma() === "windows" ? "voxix-windows" : null);
 

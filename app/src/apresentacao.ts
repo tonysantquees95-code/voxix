@@ -1,6 +1,8 @@
 // Primeira abertura: conhecer as funções, entender as permissões e aceitar os termos.
 // Mudou o texto dos termos: suba VERSAO_DOS_TERMOS e a pessoa aceita de novo.
 import type { NomeIcone } from "./icones.tsx";
+import { guardaLocal } from "./vetorial-kit/armazenamento.ts";
+import { registroDoGuia } from "./vetorial-kit/boasvindas.ts";
 export const VERSAO_DOS_TERMOS = 4;
 const CHAVE_TERMOS = "voxix.termos";
 const CHAVE_TOUR = "voxix.tour";
@@ -30,17 +32,11 @@ export const TERMOS: { titulo: string; texto: string }[] = [
   { titulo: "9. Mudanças", texto: "Estes termos podem mudar. Quando mudarem, o Voxix pede que você aceite de novo antes de continuar." },
 ];
 
-export const termosAceitos = (): boolean => {
-  try { return localStorage.getItem(CHAVE_TERMOS) === String(VERSAO_DOS_TERMOS); } catch { return false; }
-};
-export const aceitarTermos = (): void => {
-  try { localStorage.setItem(CHAVE_TERMOS, String(VERSAO_DOS_TERMOS)); } catch { /* sem armazenamento: pede de novo */ }
-};
-export const tourVisto = (): boolean => {
-  try { return localStorage.getItem(CHAVE_TOUR) === "1"; } catch { return false; }
-};
-export const marcarTourVisto = (): void => {
-  try { localStorage.setItem(CHAVE_TOUR, "1"); } catch { /* ok */ }
-};
+// guarda e registro do guia vêm do vetorial-kit; as chaves continuam as mesmas, para ninguém ver a apresentação de novo
+const guia = registroDoGuia(CHAVE_TOUR, 1);
+export const termosAceitos = (): boolean => guardaLocal.ler(CHAVE_TERMOS) === String(VERSAO_DOS_TERMOS);
+export const aceitarTermos = (): void => guardaLocal.gravar(CHAVE_TERMOS, String(VERSAO_DOS_TERMOS));
+export const tourVisto = (): boolean => !guia.precisaMostrar();
+export const marcarTourVisto = (): void => guia.concluir();
 /** Precisa mostrar a apresentação (tour + permissões + termos) antes de usar? */
 export const precisaApresentar = (): boolean => !termosAceitos() || !tourVisto();

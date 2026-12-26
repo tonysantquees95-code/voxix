@@ -1,8 +1,8 @@
 // "O que há de novo": a tela que aparece depois de uma atualização.
 // REGRA: toda mudança que altere o que o app faz ou como se usa (função nova, melhoria de fluxo, correção) ganha uma linha AQUI,
 // com id = o maior id + 1. A tela mostra só o que a pessoa ainda não viu, então não depende do número da versão.
-export type TipoNovidade = "novo" | "melhoria" | "correcao";
-export interface Novidade { id: number; data: string; tipo: TipoNovidade; titulo: string; texto: string }
+import { ROTULO_NOVIDADE, novasDesde as novasDoKit, registroDeNovidades, ultimoId as ultimoDoKit, type Novidade, type TipoNovidade } from "./vetorial-kit/novidades.ts";
+export type { Novidade, TipoNovidade };
 
 export const NOVIDADES: Novidade[] = [
   { id: 1, data: "2026-11-14", tipo: "novo", titulo: "Voxix chegou", texto: "Conversas privadas ao vivo com o apelido dos seus amigos, bloqueio, denúncia e ditado por microfone." },
@@ -44,18 +44,16 @@ export const NOVIDADES: Novidade[] = [
   { id: 37, data: "2026-11-18", tipo: "melhoria", titulo: "Botões mais fáceis de tocar", texto: "Os botões de fechar, pular e ver mais ficaram maiores, para acertar com o dedo sem errar." },
   { id: 38, data: "2026-11-21", tipo: "novo", titulo: "Feedback e relato de erros", texto: "Em Ajustes › Sobre o Voxix você encontra Enviar feedback e Reportar um erro: conte o que achou, avise quando algo não funcionou e responda uma pesquisa rápida de 1 minuto. O Voxix está em fase de testes (beta) e cada relato ajuda a melhorar." },
   { id: 39, data: "2026-11-28", tipo: "correcao", titulo: "Troca do apelido", texto: "A apresentação e os termos diziam que o apelido nunca muda. O certo: dá para trocar uma vez a cada 30 dias, por enquanto no Voxix que fica dentro do Vortex. Como os termos mudaram, o Voxix pede o aceite de novo." },
+  { id: 40, data: "2026-12-26", tipo: "melhoria", titulo: "Telas no padrão da suíte", texto: "Esta tela de novidades agora é a mesma de todos os apps da Vetorial Tech, com as cores do tema do Voxix." },
 ];
 
-export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };
-export const ultimoId = (lista: Novidade[] = NOVIDADES): number => lista.reduce((m, n) => Math.max(m, n.id), 0);
+export const ROTULO = ROTULO_NOVIDADE;
+export const ultimoId = (lista: Novidade[] = NOVIDADES): number => ultimoDoKit(lista);
 /** O que a pessoa ainda não viu, da mais nova para a mais antiga. */
-export const novasDesde = (visto: number, lista: Novidade[] = NOVIDADES): Novidade[] => lista.filter((n) => n.id > visto).sort((a, b) => b.id - a.id);
+export const novasDesde = (visto: number, lista: Novidade[] = NOVIDADES): Novidade[] => novasDoKit(visto, lista);
 
-const CHAVE = "voxix.novidades.vistas";
+// a chave antiga continua, para ninguém ver a lista inteira de novo depois desta versão
+const registro = registroDeNovidades("voxix.novidades.vistas", NOVIDADES);
 /** null = nunca guardou (primeira instalação: a apresentação já explica tudo, então não mostra o histórico). */
-export function lerVisto(): number | null {
-  try { const v = localStorage.getItem(CHAVE); if (v === null) return null; const n = Number(v); return Number.isInteger(n) && n >= 0 ? n : null; } catch { return null; }
-}
-export function marcarVisto(id: number = ultimoId()): void {
-  try { localStorage.setItem(CHAVE, String(id)); } catch { /* sem armazenamento: mostra de novo na próxima vez */ }
-}
+export const lerVisto = (): number | null => registro.lerVisto();
+export const marcarVisto = (id: number = ultimoId()): void => registro.marcarVisto(id);

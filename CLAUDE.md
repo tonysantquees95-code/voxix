@@ -30,3 +30,8 @@
 ## Manual do app (aparece no botão "Manual" do Painel Dev)
 - `MANUAL.md` na raiz explica o app: pastas, onde fica cada coisa, como voltar atrás. É público: só diz ONDE ficam as chaves, nunca os valores.
 - Mudança importante (função nova, pasta nova, arquivo que passa a mandar em algo, regra nova, decisão): acrescente uma linha NO TOPO da tabela "Movimentações importantes" do `MANUAL.md` (data, o que mudou, onde) e ajuste o trecho que ficou velho. Os últimos commits o Painel Dev já mostra sozinho; o manual guarda o que vale lembrar.
+
+## vetorial-kit (kit comum da suíte)
+- `app/src/vetorial-kit/` é cópia do repositório vetorial-kit: não edite aqui (o teste `app/teste/vetorial-kit.test.mjs` falha). Mude no kit e leve de novo com `node scripts/levar.mjs <app>/src/vetorial-kit`.
+- Usam o kit: "O que há de novo" (`novidades.ts`, `telas/Novidades.tsx`), o registro do tour (`apresentacao.ts`) e `haNovaVersao`. Cores das caixas nas variáveis `--vk-*` em `index.css`.
+- Falta: a atualização ainda abre o link de download no navegador (sem barra e sem SHA-256 no app). Para o padrão da suíte, o Android e o Windows precisam do download nativo com conferência, como no RoyalHub.

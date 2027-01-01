@@ -38,7 +38,7 @@ jobs:
           CHROME: C:/Program Files/Google/Chrome/Application/chrome.exe
       - name: Guardar as fotos das telas
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fotos-das-telas
           path: app/teste-visual/fotos/
@@ -69,7 +69,7 @@ jobs:
         run: tauri build
         env:
           VITE_BUILD: ${{ github.run_number }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: voxix-windows
           path: target/release/bundle/nsis/*.exe
@@ -121,7 +121,7 @@ jobs:
       # A chave de assinatura fica guardada (cifrada) no servidor da Vênus: cada versão instala por cima da anterior.
       - name: Assinar o APK
         run: bash .github/assinar-apk.sh app/android/app/build/outputs/apk/debug/app-debug.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: voxix-android
           path: app/android/app/build/outputs/apk/debug/app-debug.apk
